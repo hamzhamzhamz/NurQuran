@@ -1,0 +1,19 @@
+{
+  "name": "NUR QURAN — Намаз, Коран и Кибла",
+  "short_name": "NUR QURAN",
+  "description": "Время намаза, Коран с переводом и аудио, Кибла, Тасбих и Азан",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B1210",
+  "theme_color": "#0B1210",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

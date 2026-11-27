@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1210" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <title>NUR QURAN — Выбери способ установки</title>
+  <style>
+    :root {
+      --bg: #070C0A;
+      --surface: #101A17;
+      --surface-2: #162420;
+      --emerald: #0F5C4C;
+      --emerald-light: #17806A;
+      --gold: #C8A96E;
+      --text: #EBF3F0;
+      --muted: #8FA59C;
+      --border: #1E322B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(15, 92, 76, 0.3), transparent 45%),
+                  radial-gradient(circle at 85% 15%, rgba(200, 169, 110, 0.12), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      line-height: 1.5;
+    }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .wrap {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 20px calc(44px + env(safe-area-inset-bottom, 0px));
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(200, 169, 110, 0.45);
+      object-fit: cover;
+    }
+    .brand-title { font-weight: 800; font-size: 18px; letter-spacing: 0.04em; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 15px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, filter 0.15s ease, border-color 0.15s ease;
+      text-align: center;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald-light), var(--emerald));
+      color: #fff;
+      border-color: rgba(200, 169, 110, 0.45);
+      box-shadow: 0 10px 26px rgba(15, 92, 76, 0.35);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-gold {
+      background: linear-gradient(135deg, #D5B77A, #B59252);
+      color: #0B1210;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(200, 169, 110, 0.22);
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+      padding: 10px 14px;
+      font-size: 13px;
+      border-radius: 12px;
+    }
+    .btn-ghost:hover { border-color: var(--gold); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 92, 76, 0.22);
+      border: 1px solid rgba(200, 169, 110, 0.35);
+      color: #E2C994;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(26px, 5vw, 40px);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+    }
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .steps li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 14px;
+    }
+    .num {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--emerald);
+      border: 1px solid rgba(200, 169, 110, 0.5);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #fff;
+      font-size: 13px;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero { text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .hero .lead { text-align: center; }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 720px) {
+      .split { grid-template-columns: 1fr 1fr; gap: 22px; }
+    }
+    .branch {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .branch:hover { border-color: rgba(200, 169, 110, 0.55); transform: translateY(-2px); }
+    .branch.ios {
+      background: linear-gradient(160deg, rgba(15, 92, 76, 0.28), var(--surface) 62%);
+      border-color: rgba(200, 169, 110, 0.38);
+    }
+    .branch-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 14px;
+    }
+    .branch-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .branch h2 { font-size: 22px; margin-bottom: 8px; }
+    .branch p { font-size: 14px; color: var(--muted); }
+    .branch ul {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: #CBE0D7;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .features { grid-template-columns: repeat(4, 1fr); }
+    }
+    .feat {
+      background: rgba(16, 26, 23, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .feat strong { display: block; color: var(--text); font-size: 14px; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./index.html">
+        <img src="./icon.png" alt="NUR QURAN" />
+        <div>
+          <div class="brand-title">NUR QURAN</div>
+          <div class="brand-sub">Телефон • Планшет • Компьютер</div>
+        </div>
+      </a>
+    </div>
+
+    <section class="hero">
+      <div class="badge">🌙 Официальный портал приложения</div>
+      <h1>Установи NUR QURAN на своё устройство</h1>
+      <p class="lead">
+        Время намаза, Коран с переводом и аудио, компас Киблы и Тасбих. Выбери своё устройство ниже — мы проведём тебя по шагам.
+      </p>
+    </section>
+
+    <section class="split">
+      <!-- Ветка 1: Android APK -->
+      <div class="branch">
+        <div>
+          <div class="branch-icon">🤖</div>
+          <div class="branch-tag">Для Android</div>
+          <h2>Скачать APK-файл</h2>
+          <p>Полноценное приложение на Android с фоновым азаном и точными уведомлениями о намазах.</p>
+          <ul>
+            <li>✓ Звук азана даже на заблокированном экране</li>
+            <li>✓ Работает офлайн (Коран и расписание)</li>
+            <li>✓ Установка за 20 секунд (211 КБ)</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="./android.html">Перейти к скачиванию APK →</a>
+      </div>
+
+      <!-- Ветка 2: Экран Домой (iPhone / Планшет / ПК) -->
+      <div class="branch ios">
+        <div>
+          <div class="branch-icon">📲</div>
+          <div class="branch-tag">Для iPhone, iPad и ПК</div>
+          <h2>Поставить на экран «Домой»</h2>
+          <p>Откроем короткий туториал (сможешь его сфоткать или запомнить), а затем перекинем прямо на приложение.</p>
+          <ul>
+            <li>✓ Иконка на рабочем столе как у приложения</li>
+            <li>✓ Без App Store и лишней памяти</li>
+            <li>✓ Подстраивается под телефон, планшет и ПК</li>
+          </ul>
+        </div>
+        <a class="btn btn-gold" href="./ios-guide.html">Открыть инструкцию и приложение →</a>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feat"><strong>🕌 Намаз</strong>Точное расписание и отсчёт</div>
+      <div class="feat"><strong>📖 Коран</strong>Суры, перевод и аудио</div>
+      <div class="feat"><strong>🧭 Кибла</strong>Точный компас направления</div>
+      <div class="feat"><strong>📿 Тасбих</strong>Удобный счётчик зикра</div>
+    </section>
+
+    <footer>
+      <div>© 2026 NUR QURAN</div>
+      <div>Адаптивная версия для всех экранов</div>
+    </footer>
+  </div>
+</body>
+</html>
